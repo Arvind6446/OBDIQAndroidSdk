@@ -389,16 +389,11 @@ class ConnectionManager(
     //MARK  Firmware update code below
 
     fun updateFirmWare(reqVersion: String, reqReleaseLevel: FirmwareReleaseType?) {
-//       val levelType = reqReleaseLevel
-//           ?: if (BuildConfig.DEBUG) {
-//               FirmwareReleaseType.BETA
-//           } else {
-//               FirmwareReleaseType.PRODUCTION
-//           }
-        repairClubManager?.startDeviceFirmwareUpdate(
-            reqVersion,
-            reqReleaseLevel
-        )
+      repairClubManager?.startDeviceFirmwareUpdate(reqVersion,reqReleaseLevel,{
+
+        },{
+
+        })
     }
 
     fun getDeviceFirmwareVersion(): Result<String?>? {
